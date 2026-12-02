@@ -1,0 +1,97 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+.eas-npm-cache/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files: ignore real environment files everywhere, retain safe examples
+.env
+.env.*
+!.env.example
+!**/.env.example
+.env*.local
+
+# generated and potentially sensitive artifacts
+/backend/node_modules/
+/backend/dist/
+*.apk
+*.aab
+*.keystore
+*.provisionprofile
+*.cer
+*.crt
+*.pfx
+*.der
+*.p7b
+*.p7c
+*.mobileconfig
+*.zip
+*.tar
+*.tar.gz
+*.gz
+*.7z
+*.rar
+*.bson
+*.dump
+*.archive
+*.sql
+*.jsonl
+*.sqlite
+*.sqlite3
+*.db
+*.log
+*.tmp
+*.bak
+*.backup
+*.old
+/backup/
+/backups/
+/dumps/
+/exports/
+/atlas_starter_nodejs/
+
+# Accidental captured diff artifact with a malformed filename
+*owner email environment configuration*
+
+# typescript
+*.tsbuildinfo
+
+example
+
+# generated native folders
+/ios
+/android
+
+# generated caches and temporary files
+.cache/
+.expo/
+coverage/
+temp/
+tmp/

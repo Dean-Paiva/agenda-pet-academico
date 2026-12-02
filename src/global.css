@@ -1,0 +1,53 @@
+:root {
+  --font-display:
+    Spline Sans, Inter, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji,
+    Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono,
+    Courier New, monospace;
+  --font-rounded:
+    "SF Pro Rounded", "Hiragino Maru Gothic ProN", Meiryo, "MS PGothic",
+    sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --app-background: #171411;
+  --app-surface: #211d19;
+  --app-surface-warm: #2a241d;
+  --app-text: #f6ebd8;
+  --app-text-muted: #b5a696;
+  --app-brown: #f6ebd8;
+  --app-brown-soft: #3d352d;
+  --app-yellow: #ffd94b;
+  --app-yellow-soft: #58491d;
+  --app-yellow-pale: #e9d79a;
+  --app-border: #3d352d;
+  --app-soft-background: #272218;
+}
+
+:root[data-theme="light"] {
+  --app-background: #fffcf3;
+  --app-surface: #ffffff;
+  --app-surface-warm: #fff9e6;
+  --app-text: #4e342e;
+  --app-text-muted: #806b63;
+  --app-brown: #4e342e;
+  --app-brown-soft: #e9ddd7;
+  --app-yellow: #ffd94b;
+  --app-yellow-soft: #fff0ad;
+  --app-yellow-pale: #fff8d6;
+  --app-border: #e9ddd7;
+  --app-soft-background: #fff4c7;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--app-background);
+  color: var(--app-text);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+}
