@@ -1,90 +1,65 @@
-# Pet Shop Quilate
+# Agenda Pet Acad?mico
 
-Aplicativo privado de operação para o proprietário do pet shop. O app Expo fica na raiz do projeto; a API Express e o MongoDB ficam em `backend/`. A HomeScreen abre diretamente e carrega agendamentos primeiro, disponibilidade em segundo plano e tutores quando uma tela precisa deles.
+Aplicativo acad?mico de agenda para demonstra??o de cadastro de tutores, pets, servi?os e agendamentos. Os dados preparados para a apresenta??o s?o fict?cios e ficam no banco `Agenda_Acad?mico`.
 
-## Configuração local
+## Requisitos
 
-Instale as dependências da raiz e do backend:
+- Node.js 24.
+- Acesso ao reposit?rio acad?mico.
+- Para executar a API localmente, acesso ao MongoDB Atlas acad?mico e ao propriet?rio acad?mico j? cadastrado.
+
+## Instala??o e configura??o local
+
+Na raiz do projeto, instale as depend?ncias do app e da API:
 
 ```powershell
-npm install
-npm install --prefix backend
-```
-
-Configure os arquivos de ambiente:
-
-```powershell
+npm ci
+npm ci --prefix backend
 Copy-Item .env.example .env
 Copy-Item backend/.env.example backend/.env
 ```
 
-Na raiz, defina `EXPO_PUBLIC_API_URL` para a URL acessível pelo dispositivo e `EXPO_PUBLIC_APP_ACCESS_KEY` com a mesma chave configurada no backend. No backend, configure:
+Configure `backend/.env` com a URI do cluster acad?mico, o banco `Agenda_Acad?mico`, o `APP_OWNER_EMAIL` j? cadastrado e uma `APP_ACCESS_KEY` forte. Configure `.env` com a URL da API e copie para `EXPO_PUBLIC_APP_ACCESS_KEY` o mesmo valor de `APP_ACCESS_KEY`.
 
-- `MONGODB_URI`: URI de conexão do MongoDB Atlas.
-- `MONGODB_DB`: nome obrigatório do banco acadêmico (`Agenda_Acadêmico`). O backend não usa um banco padrão quando essa variável está ausente.
-- `APP_ACCESS_KEY`: chave aleatória com pelo menos 32 caracteres.
-- `APP_OWNER_EMAIL`: e-mail da conta de proprietário já existente na coleção `owners`.
-- `CORS_ORIGINS`: origens web permitidas, separadas por vírgulas.
+`EXPO_PUBLIC_APP_ACCESS_KEY` ? incorporada ao aplicativo e pode ser extra?da do APK. Ela funciona como uma barreira compartilhada para as rotas, n?o como senha de uma conta individual.
 
-Gere uma chave compartilhada localmente com:
-
-```powershell
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-```
-
-Use o mesmo valor em `APP_ACCESS_KEY` e `EXPO_PUBLIC_APP_ACCESS_KEY`. O prefixo `EXPO_PUBLIC_` significa que a chave será incluída no bundle do app e poderá ser extraída do aplicativo distribuído. Ela reduz chamadas casuais e protege as rotas contra acesso sem a chave, mas não equivale a autenticação forte. Para um limite de segurança maior, coloque a API atrás de um gateway com autenticação/atestado de dispositivo ou restrinja o acesso na infraestrutura. Não registre nem inclua o valor da chave em mensagens de erro.
-
-O `APP_OWNER_EMAIL` é resolvido no servidor e vincula todas as operações ao ID MongoDB dessa conta. O cliente não escolhe nem envia o identificador do proprietário. A conta precisa existir antes de iniciar a API; esse modo não inclui criação de contas. Mantenha os `.env` locais fora do Git.
-
-### URL da API
-
-- Navegador no mesmo computador: `http://localhost:4000`.
-- Emulador Android: `http://10.0.2.2:4000`.
-- Celular físico: IP da máquina na rede local, por exemplo `http://192.168.1.20:4000`.
-- Produção: use HTTPS e configure o domínio do app em `CORS_ORIGINS`.
+## Executar
 
 Inicie a API e o app em terminais separados:
 
 ```powershell
 npm run backend:dev
-npm run web
+npm start
 ```
 
-## API
+A API acad?mica publicada ? `https://agenda-pet-academico.onrender.com`. `/health` ? p?blico; as rotas de dados usam o cabe?alho `X-App-Key`, preenchido pelo cliente a partir da vari?vel de ambiente.
 
-Todas as rotas sob `/api` que acessam dados exigem o cabeçalho `X-App-Key`. `/health` permanece público e responde apenas com estado e nome do serviço.
+## Dados fict?cios
 
-| Método | Rota | Uso |
-| --- | --- | --- |
-| `GET` | `/api/appointments` | Lista agendamentos. |
-| `POST` | `/api/appointments` | Cria agendamento e associa ou cria cliente, pet e serviço. |
-| `PUT` | `/api/appointments/:id` | Edita um agendamento. |
-| `PATCH` | `/api/appointments/:id/reschedule` | Altera data e horário. |
-| `DELETE` | `/api/appointments/:id` | Exclui um agendamento. |
-| `GET` | `/api/customers` | Lista tutores e pets. |
-| `POST` | `/api/customers` | Cadastra tutor e pets. |
-| `PUT` | `/api/customers/:id` | Edita tutor e pets. |
-| `DELETE` | `/api/customers/:id` | Exclui tutor e pets. |
-| `GET` | `/api/pets` | Lista pets. |
-| `GET` | `/api/services` | Lista serviços ativos. |
-| `GET` | `/api/availability-blocks` | Lista bloqueios da agenda. |
-| `POST` | `/api/availability-blocks` | Cria ou atualiza bloqueio. |
-| `DELETE` | `/api/availability-blocks/:id` | Remove bloqueio. |
+O seed verifica o host acad?mico, o banco e a exist?ncia do propriet?rio antes de inserir dados. Ele ? idempotente, mant?m documentos existentes e n?o envia notifica??es:
 
-Os índices únicos por proprietário, data e horário impedem agendamentos duplicados; os bloqueios também têm índice único por proprietário, data e horário. Índices de tutor e pet apoiam as listagens ordenadas por nome.
+```powershell
+npm --prefix backend run seed:academic
+```
 
-## Produção no Render e builds EAS
+Ele prepara tutores, pets e agendamentos fict?cios para a demonstra??o. N?o execute com um arquivo `backend/.env` apontando para outro cluster.
 
-`render.yaml` cria o serviço da API em `backend/`. Configure `MONGODB_URI`, `APP_ACCESS_KEY`, `APP_OWNER_EMAIL` e `CORS_ORIGINS` no Render. O endpoint `/health` é usado na verificação de disponibilidade. Restrinja a rede do MongoDB às origens necessárias.
-
-Configure `EXPO_PUBLIC_API_URL` e `EXPO_PUBLIC_APP_ACCESS_KEY` no ambiente EAS usado para criar o app. Como essa chave vai dentro do cliente, trate-a como identificador compartilhado extraível, não como segredo de usuário.
-
-## Verificação
+## Verifica??es
 
 ```powershell
 npm run backend:typecheck
 npm run backend:build
-npx tsc --noEmit
-npx expo lint
+node_modules/.bin/tsc.cmd --noEmit
 ```
-# agenda-pet-academico
+
+## APK acad?mico pelo EAS
+
+No projeto EAS acad?mico, configure no ambiente `preview` as vari?veis `EXPO_PUBLIC_API_URL` e `EXPO_PUBLIC_APP_ACCESS_KEY`. Use a URL acima e a chave acad?mica correspondente ? configurada no backend. A vari?vel com prefixo `EXPO_PUBLIC_` ser? embutida no cliente.
+
+O perfil `preview` est? configurado para gerar APK instal?vel. Depois de vincular o novo projeto EAS e configurar suas vari?veis, gere o APK com:
+
+```powershell
+npx eas-cli@latest build --platform android --profile preview
+```
+
+As notifica??es locais e atualiza??es em tempo real fazem parte do app. A entrega de notifica??es push depende de credenciais Android pr?prias do projeto acad?mico no Expo; n?o reutilize credenciais de outro aplicativo.

@@ -1,17 +1,18 @@
 {
   "expo": {
-    "name": "Agenda Quilate",
-    "slug": "agenda-quilate",
+    "name": "Agenda Pet Acadêmico",
+    "slug": "agenda-pet-academico",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "petshopquilate",
+    "scheme": "agendapetacademico",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/images/icon.png"
+      "icon": "./assets/images/icon.png",
+      "bundleIdentifier": "com.quilate.agenda.pet.academico"
     },
     "android": {
-      "package": "com.quilate.agenda.pet",
+      "package": "com.quilate.agenda.pet.academico",
       "adaptiveIcon": {
         "backgroundColor": "#FFD94B",
         "foregroundImage": "./assets/images/android-icon-foreground.png"
@@ -40,10 +41,15 @@
       "reactCompiler": true
     },
     "extra": {
-      "router": {},
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
       "eas": {
-        "projectId": "27d717fb-7b63-4466-a972-a647a9410c5e"
+        "projectId": "a925cb46-ee4c-4b2b-a1a2-c0e887871d63"
       }
-    }
+    },
+    "owner": "dean_paiva"
   }
 }
